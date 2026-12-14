@@ -1,37 +1,20 @@
 class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
-        int n = nums.size();
-        vector<int> ans(n,0);
-        long long p = 1;
-        int countz = 0;
-        int iz = -1;
-        bool isz = false;
+        vector<int> output(nums.size(), 1);
 
-        for(int i = 0; i<n ; i++){
-            if(nums[i] == 0){
-                countz++;
-                iz = i;
-                isz = true;
-            }else{
-                p *= nums[i];
-            }
+        int left = 1;
+        for (int i = 0; i < nums.size(); i++) {
+            output[i] *= left;
+            left *= nums[i];
         }
 
-        if(countz >= 2){
-            return ans;
+        int right = 1;
+        for (int i = nums.size() - 1; i >= 0; i--) {
+            output[i] *= right;
+            right *= nums[i];
         }
 
-        if(isz == true){
-            ans[iz] = p;
-            return ans;
-        }
-
-        for(int i = 0; i<n; i++){
-            int a = p/nums[i];
-            ans[i] = a;
-        }
-
-        return ans;
+        return output;        
     }
 };
