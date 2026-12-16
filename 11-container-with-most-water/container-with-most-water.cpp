@@ -14,10 +14,10 @@ public:
 
             mwater = max(mwater, area);
 
-            if(height[j] < height[i]){
-                j--;
-            }else{
+            if(height[j] > height[i]){
                 i++;
+            }else{
+                j--;
             }
         }
 
