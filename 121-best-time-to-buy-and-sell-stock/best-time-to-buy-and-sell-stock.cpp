@@ -1,17 +1,26 @@
 class Solution {
 public:
     int maxProfit(vector<int>& prices) {
-        int buy = prices[0];
-        int maxprofit = 0;
-        for(int i = 1; i<prices.size(); i++){
-            if(buy > prices[i]){
-                buy = prices[i];
+        int maxp = 0;
+        int bp = INT_MAX;
+        int bi;
+        int sp = INT_MIN;
+        int si;
+
+        for(int i = 0; i<prices.size(); i++){
+            if(bp > prices[i]){
+                bp = prices[i];
+                sp = INT_MIN;
+            }else if(sp < prices[i]){
+                sp = prices[i];
             }
 
-            int profit = prices[i] - buy;
-            maxprofit = max(profit, maxprofit);
+            if(bp<sp){
+                int profit = sp-bp;
+                maxp = max(maxp, profit);
+            }
         }
 
-        return maxprofit;
+        return maxp;
     }
 };
