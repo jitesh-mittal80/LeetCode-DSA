@@ -10,12 +10,13 @@ public:
             if(nums[i] > nums[j]){
                 i++;
             }else{
-                int mid = i + (j-i)/2;
-                if(nums[mid]>=mini){
-                    j--;
-                }else{
-                    mini = min(mini, nums[mid]);
-                }
+                // int mid = i + (j-i)/2;
+                // if(nums[mid]>=mini){
+                //     j--;
+                // }else{
+                //     mini = min(mini, nums[mid]);
+                // }
+                return nums[i];
             }
         }
 
