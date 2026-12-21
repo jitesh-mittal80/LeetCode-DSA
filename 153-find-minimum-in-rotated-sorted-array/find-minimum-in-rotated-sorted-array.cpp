@@ -1,23 +1,24 @@
 class Solution {
 public:
     int findMin(vector<int>& nums) {
-        int low = 0;
-        int high = nums.size() - 1;
-        int ans = INT_MAX;
+        int n = nums.size();
+        int i = 0;
+        int j = n-1;
+        int mini = INT_MAX;
 
-        while(low<=high){
-            int mid = low + (high-low)/2;
-
-            if (nums[low] <= nums[mid]){
-                ans = min(ans, nums[low]);
-                low = mid+1;
-            }
-            else{
-                ans = min(ans, nums[mid]);
-                high = mid -1;
+        while(i<=j){
+            if(nums[i] > nums[j]){
+                i++;
+            }else{
+                int mid = i + (j-i)/2;
+                if(nums[mid]>=mini){
+                    j--;
+                }else{
+                    mini = min(mini, nums[mid]);
+                }
             }
         }
 
-        return ans;
+        return mini;
     }
 };
