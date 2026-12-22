@@ -9,18 +9,26 @@
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
-        ListNode* slow = head;
-        ListNode* fast = head;
+        unordered_set<ListNode*> result;
 
-        while(fast && fast->next){
-            slow = slow->next;
-            fast = fast->next->next;
-
-            if (slow == fast){
-                return true;
-            }
+        ListNode* temp = head;
+        if(temp == NULL){
+            return false;
         }
 
+        if(temp->next == NULL){
+            return false;
+        }
+
+        while(temp != NULL){
+            if(!result.contains(temp)){
+                result.insert(temp);
+            }else{
+                return true;
+            }
+            
+            temp = temp->next;
+        }
         return false;
     }
 };
